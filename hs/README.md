@@ -11,7 +11,8 @@ simulator degrades it the way a radio path does, and the receiver decodes the WA
 > AddressSanitizer and UndefinedBehaviorSanitizer. `make hs_bench` gives the tables below, `make hs_docs` the figures.
 > Several stations share one channel by ordered turns (§9); `unlimited_hs_modem` is a KISS TNC, and AX.25 sessions,
 > TCP forwarding and IPv4 run over it end to end with AX25Net through a simulated real-time channel (§11). No radio has
-> carried it yet. HS is a separate modem from Unlimited's byte-window modem (the main [README](../README.md)); it
+> carried it yet; `unlimited_hs_radio` and `hs/integration/on_air_test.sh` are ready for the first on-air test
+> (§12.1). HS is a separate modem from Unlimited's byte-window modem (the main [README](../README.md)); it
 > shares only the WAV reader and writer and the PC audio layer, and is not compatible with it on the air.
 
 **The proof, in one place.** Every claim below comes from code in this repository that anyone can rerun:
@@ -553,7 +554,7 @@ with AX25Net's IP router; the test joins two routers through socket pairs becaus
 ## 12. Running it
 
 ```bash
-make hs            # bin/unlimited_hs_tx, _rx, _channel, _bench, _air, _airhub, _figures, unlimited_hs_modem
+make hs            # bin/unlimited_hs_tx, _rx, _channel, _bench, _air, _airhub, _figures, _modem, _radio
 make hs_test       # the 32 tests
 make hs_bench      # the full benchmark (about 20 minutes on 8 cores); BENCH_ARGS="--quick" for a short one
 make hs_docs       # the figures of this README, into docs/hs/images/
@@ -593,6 +594,66 @@ or on a radio: `bin/unlimited_hs_modem --profile ssb -d --ptt …` (the sound-ca
 make hs_ax25net && hs/integration/ax25net_link.py
 ```
 
+### 12.1 On a radio: the on-air test
+
+`unlimited_hs_radio` sends a known test pattern through a real sound card and radio and checks every byte that
+comes back. `hs/integration/on_air_test.sh` runs the whole procedure for SSB, NFM and WFM in one go.
+
+```bash
+make bin/unlimited_hs_radio bin/unlimited_hs_channel
+hs/integration/on_air_test.sh --call N0CALL --dry-run            # rehearsal, no radio: files and the channel simulator
+bin/unlimited_hs_radio --list-devices                             # find the radio's sound card
+hs/integration/on_air_test.sh --call N0CALL -- -d "coreaudio:USB Audio CODEC" \
+    --ptt icom --ptt-device /dev/cu.usbserial-110 --cat-rate 115200
+```
+
+For each profile the script stops before every step, so the radio can be set up (Enter goes on, `s` skips the step,
+`q` stops):
+
+| Step | On the air | What to set |
+|---|---|---|
+| 1. `levels`, 15 s | nothing | radio on a quiet channel, USB/line receive level so the noise reads −40…−30 dBFS |
+| 2. `tune`, 10 s | frames back to back | ALC at zero at the power you want; if the tool says *clipped*, rerun with `--level -3` |
+| 3. `tx` the ladder | every mode once, most robust first, `--frame-seconds` (5) each | nothing; it records the input meanwhile |
+
+After step 3, `rx` decodes the recording and checks it. Everything lands in `on_air_<date>_<time>/`:
+`<profile>_sent.wav` (the audio sent), `<profile>_heard.wav` (the audio heard), `<profile>_report.md` and `summary.md`.
+The report has one row per mode with the frames heard, the codewords good, the bytes checked against the test
+content, the bytes **wrong** (0, or there is a bug), the mean SNR, frequency offset and clock error, and the net bit/s
+that mode really delivered. The fastest mode with all its codewords good is the speed of that path.
+
+**The test content.** Each frame's payload is `UNLIMITED HS TEST DE <CALL> <profile> <mode> #k` followed by bytes
+from a hash of (seed, mode, frame, position), so the receiver knows every byte after that line without being told
+(the line itself is printed, not checked). The receiver
+needs the same `--seed` (1) as the sender, nothing else: an `rx` on another computer, or on a recording made
+anywhere, checks the same way. `rx --input wav:FILE` takes a recording at any sample rate.
+
+**One radio, its own loopback.** The script records the radio's receive audio while it transmits. That only works if
+the radio puts something there while it transmits: most radios mute the receiver on TX, and some (with MONITOR on)
+send the transmit monitor to the USB audio instead. If `<profile>_heard.wav` is silent, turn MONITOR on, or point
+`--input` at a second receiver (an SDR, a handheld) tuned to the same frequency. What a one-radio loopback shows is the
+transmit chain (sound card, levels, ALC, clipping, the radio's filters), not a radio channel: its SNR is the ceiling
+of that station, and the speeds of §6 still need a second station at a distance.
+
+**Before going on the air.** Every frame carries the callsign as text in its payload. Identify as your licence
+requires, use a dummy load for the first `tune`, and check the band plan for the width: SSB needs 359…2609 Hz of
+audio (2.25 kHz), NFM 328…3016 Hz inside a 12.5 kHz channel, and WFM 258…5648 Hz of flat audio at 24 kHz, which
+needs a 25 kHz channel and a flat (data-port, no pre-emphasis) audio path where wide data is allowed. Keying never
+lasts longer than 60 s, and Ctrl-C stops between frames with the radio unkeyed.
+
+The rehearsal (`--dry-run --frame-seconds 3`) on 2026-12-08: SSB through moderate CCIR fading at 26 dB, NFM and
+WFM through the simulator's FM links, every profile with +37 Hz and 40 ppm. Every codeword that passed its CRC
+matched the test content byte for byte (0 wrong), and the fastest mode with every codeword good was:
+
+| Profile | Fastest clean mode | Net bit/s | Mean SNR |
+|---|---|---|---|
+| ssb | 64QAM-2/3 | 5,812 | 24 dB (fading) |
+| nfm | 256QAM-8/9 | 13,793 | 26 dB |
+| wfm | 256QAM-3/4 | 24,733 | 27 dB |
+
+With no channel (the sent WAV decoded as is) every mode of every profile decodes, up to 10,303 (ssb), 17,143 (nfm)
+and 36,818 bit/s (wfm) with 3-second frames. A 48 kHz recording decodes the same as an 8 kHz one.
+
 ## 13. Files
 
 ```
@@ -605,9 +666,11 @@ hs/src/channel.hpp, channel.cpp the channel simulator
 hs/src/stream.hpp, stream.cpp   the streaming receiver, DCD with NAV, channel access (ordered, slotted, persistent)
 hs/src/air.hpp, air.cpp         several stations on one simulated channel
 hs/src/link.hpp, link.cpp       KISS framing, AX.25 frames in an HS frame, the link report
-hs/tools/                       unlimited_hs_tx, _rx, _channel, _bench, _air, _airhub, _figures, unlimited_hs_modem
+hs/tools/                       unlimited_hs_tx, _rx, _channel, _bench, _air, _airhub, _figures, unlimited_hs_modem,
+                                unlimited_hs_radio (the on-air test)
 hs/tests/hs_tests.cpp           the tests (make hs_test)
-hs/integration/                 AX.25 and TCP/IP over HS with AX25Net (ax25net_link.py, ax25net_ip.cpp)
+hs/integration/                 AX.25 and TCP/IP over HS with AX25Net (ax25net_link.py, ax25net_ip.cpp);
+                                on_air_test.sh, the on-air test on a real radio (§12.1)
 docs/hs/                        the measured data (bench_ssb.csv, bench_fm.csv) and the figures (images/)
 ```
 

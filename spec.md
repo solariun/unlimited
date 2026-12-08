@@ -53,6 +53,7 @@ Development, §0.5). Where this file and the code disagree, the disagreement is 
 | 2026-09-28 | **v1.0 documentation**: the pending texts of the programs on live audio and of the KISS modem merged here (§0.3, §2.1, §5, §6, §7, §8, §9, §11, §12, §14) and brought up to date with V20–V24 (M13 and M14 resolved; DCD is the TRACK state; the minimum frame of V23 in §12.1–§12.3; the sizes and the smoke test measured again); `README.md` rewritten for v1.0; `docs/modem.md` new (the modem for operators: connecting a radio, levels and ALC, VOX, the speed and the AX.25 timers from measured airtimes, `--min-frame`, `--fade-bridge`, the monitor and the view, AX25Toolkit, linbpq, Linux, troubleshooting, a bench checklist per radio); `docs/testing.md` rewritten for v1.0; the ESP32 KISS TNC's text merged (§12.7) and given its sections in the README and `docs/modem.md`. A figure fixed: in `speeds_spectrum.svg` the band bars and labels of 12 and 25 bytes/s fell below its 520 px canvas (since `7b15d50`); the canvas now ends a margin below the last bar (566 px, `tools/doc_figures.cpp`); `make docs` deterministic (two runs, identical checksums). `make test` 312/312 (with the ESP32 TNC's 5), `make demo_run` 7 of 7. |
 | 2026-09-29 | **Linux CI after the v1.0.0 tag** (§12.8, §11 M8 and P20): the first Linux run built every program (g++ 13.3, ALSA) and stopped compiling one test, on g++'s false `-Wmismatched-new-delete` about the allocation counter of `test_resampling_source.cpp` (fixed: the counter kept out of line). The second ran the tests, 311 of 312: `decoder_mistuned_and_shifted` failed because Linux heard another noise: the standard library's distributions differ between libc++ (macOS) and libstdc++ (Linux). Fixed: every draw of the simulators and of the tests comes from `pc/portable_random.hpp`, libc++'s algorithms written out, so a seed gives the same noise on every system and every number measured on macOS stays, bit for bit; `channel_draws_repeat_on_every_system` pins the draws (313 tests). The other draw exposed an open problem, P20: at 25 bytes/s next to an edge of the search, the first window's pitch misses the test's 6 Hz in 31 of 200 draws. |
 | 2026-12-08 | **Unlimited HS** (§15, `hs/`, `hs/README.md`): a new, separate multi-tone OFDM modem — FT8's Costas sync over 72–115 carriers, 14 modes from multi-group 8-FSK to 1024QAM with QC-LDPC — for SSB, NFM and WFM, measured in simulation against VARA's published rates (SSB 11,247 bit/s, NFM 18,250, WFM 38,156; `docs/hs/bench_*.csv`); the streaming receiver with DCD and NAV, ordered channel access (sender id in the header), the link layer and link reports, the KISS modem `unlimited_hs_modem`, the simulated air (`unlimited_hs_air`, `unlimited_hs_airhub`), AX.25 and TCP/IP end to end with AX25Net (`hs/integration/`), the figures (`make hs_docs`); 32 tests. |
+| 2026-12-08 | **HS on-air test** (§15.12, `hs/README.md` §12.1): `unlimited_hs_radio` (levels, tune, the mode ladder, a byte-for-byte check of what comes back against the known test content, a markdown report) and `hs/integration/on_air_test.sh` (SSB, NFM and WFM in one go, one radio's own loopback or a second receiver, `--dry-run` through the channel simulator); rehearsed without a radio, 0 wrong bytes; not yet on the air. |
 
 ### How to read this document
 
@@ -3217,7 +3218,40 @@ frames' records go to every KISS client. Access as §15.7 (`--access`, `--cw`, `
   `unlimited_hs_modem` on the air hub, with AX25Net; results in `hs/README.md` §11.
 - `make hs_docs`: the figures, drawn from the modem and the CSVs.
 
-### 15.12 Open problems
+### 15.12 On-air test (`unlimited_hs_radio`, `hs/integration/on_air_test.sh`)
+
+- **Commands.** `levels` (receive only: level, peak, in-band level, noise floor, DCD once a second; `--seconds` 20),
+  `tune` (frames of `--tune-mode` (6) back to back for `--seconds` (10)), `tx` (the ladder: `--modes all|A-B|A,B,…`
+  of the profile, `--frames` per mode, each about `--frame-seconds` (5) long, `--gap` (1 s) apart), `rx` (decode the
+  input and check it). Sound card and PTT: Unlimited's `RadioOptions` (§12), the same as `unlimited_hs_modem`.
+- **Test content (normative between sender and checker).** Payload of frame k of mode m: the ASCII line
+  `UNLIMITED HS TEST DE <CALL> <profile> <mode name> #k\n`, then byte i = the low byte of a 64-bit mix (splitmix64's
+  finalizer) of seed, m, k and i, up to the payload length; the header seq is k (mod 256). The checker compares only
+  bytes of codewords that passed their CRC, and skips the ID line (up to its newline; the first 96 bytes when no
+  newline is found), which it prints instead. A wrong byte in a good codeword is a failure of the modem, never of the
+  channel.
+- **Transmit.** Key, wait the TX delay (150 ms), play the frame from memory (resampled to the device's rate), wait for
+  the device to drain, unkey. A key-down never exceeds 60 s (`--frame-seconds` is refused above 59); Ctrl-C (SIGINT)
+  stops between frames and unkeys. `--level DB` scales the modem's −12 dBFS RMS; a sample at full scale is clipped and
+  reported. `--save` writes everything sent, TX delays and gaps included, at the profile's rate; `--record` captures
+  the input during the whole ladder and decodes it afterwards.
+- **Receive.** Any input rate (resampled to the profile's); `wav:` and `null` are read whole and end the run when
+  drained; a live device that delivers no audio for 5 s ends it with a hint. `--report` writes the per-mode markdown
+  table: frames, codewords good/all, bytes checked, wrong, mean SNR, CFO and clock error, net bit/s (checked bytes × 8
+  ÷ the frames' airtime).
+- **Script.** For each of `--profiles` (ssb,nfm,wfm): radio settings, `levels` 15 s, `tune` 10 s, `tx` with `--save`
+  and `--record`, then `rx --report` on the recording; each step waits for Enter (`s` skips, `q` quits; `--yes` waits
+  for nothing). `--dry-run` replaces the radio by files and the loopback by `unlimited_hs_channel` (ssb: moderate
+  fading at 26 dB SNR; nfm, wfm: the FM preset of that name; +37 Hz, 40 ppm). Output in `--out` (default
+  `on_air_<date>_<time>`): `<profile>_sent.wav`, `<profile>_heard.wav`, `<profile>_report.md`, `summary.md`.
+- **Verified without a radio (2026-12-08).** The ladders of all three profiles, sent to a file and decoded as is: every
+  mode, every codeword, 0 wrong (up to 10,303 / 17,143 / 36,818 bit/s with 3-s frames); a 48 kHz copy decodes the
+  same. The dry run: 0 wrong bytes, fastest clean mode ssb 64QAM-2/3 (5,812 bit/s, fading), nfm 256QAM-8/9 (13,793),
+  wfm 256QAM-3/4 (24,733). `tx`, `rx`, `levels`, `tune` and `make hs_test` clean under ASan and UBSan. Not yet run
+  on a radio.
+
+### 15.13 Open problems
 
 Listed with the measurements in `hs/README.md` §8. Not built: an ARQ of HS's own (AX.25 above it does the
-acknowledgements). Not tested: the sound-card path on a radio; a TUN interface (needs root); hidden stations.
+acknowledgements). Not tested: the sound-card path on a radio (the tool and procedure of §15.12 are ready); a TUN
+interface (needs root); hidden stations.

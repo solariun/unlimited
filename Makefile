@@ -295,7 +295,8 @@ $(DOC_EXAMPLES): $(BUILDDIR)/tools/doc_examples.o $(LIB_DEP)
 HS_SRC      = $(wildcard hs/src/*.cpp)
 HS_OBJ      = $(HS_SRC:%.cpp=$(BUILDDIR)/%.o)
 HS_WAV_OBJ  = $(BUILDDIR)/pc/wav.o $(BUILDDIR)/src/unlimited/wav_codec.o
-HS_BINS     = $(addprefix $(BINDIR)/unlimited_hs_,tx rx channel bench air airhub figures) $(BINDIR)/unlimited_hs_modem
+HS_BINS     = $(addprefix $(BINDIR)/unlimited_hs_,tx rx channel bench air airhub figures) $(BINDIR)/unlimited_hs_modem \
+              $(BINDIR)/unlimited_hs_radio
 HS_TEST_BIN = $(BINDIR)/unlimited_hs_tests
 HS_LIBS     = $(if $(filter Darwin,$(UNAME_S)),,-lpthread)
 
@@ -317,8 +318,12 @@ $(HS_TEST_BIN): $(BUILDDIR)/hs/tests/hs_tests.o $(HS_OBJ) $(HS_WAV_OBJ)
 	@mkdir -p $(dir $@)
 	$(CXX) $(CXXFLAGS) $^ -o $@ $(HS_LIBS)
 
-# The KISS TNC uses the PC layer: sound cards, PTT, the KISS pseudo-terminal.
+# The KISS TNC and the on-air test use the PC layer: sound cards, PTT, the KISS pseudo-terminal.
 $(BINDIR)/unlimited_hs_modem: $(BUILDDIR)/hs/tools/hs_modem.o $(HS_OBJ) $(PC_OBJ) $(LIB_DEP)
+	@mkdir -p $(dir $@)
+	$(CXX) $(CXXFLAGS) $^ -o $@ $(PC_LIBS)
+
+$(BINDIR)/unlimited_hs_radio: $(BUILDDIR)/hs/tools/hs_radio.o $(HS_OBJ) $(PC_OBJ) $(LIB_DEP)
 	@mkdir -p $(dir $@)
 	$(CXX) $(CXXFLAGS) $^ -o $@ $(PC_LIBS)
 
