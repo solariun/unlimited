@@ -1074,6 +1074,7 @@ back to the plainest form of the idea, a serial port's frame, and makes it a mod
 | v0.2 | 2026-09-26 | several bits per beep, chosen by which of many pitches it is on (MFSK) | built and dropped the same day: harder to understand and verify, and sensitive to the frequency shifts of HF paths; kept on the branch and tag `v0.2-mfsk` |
 | v0.3 | 2026-09-26/27 | one pitch; a tune tone and a sync train; START/STOP markers with a 180° twist; packages of N bits; a receiver that learned the speed and N | released as library 0.3.0, API frozen; its code, specification and measurements are at the tag `v0.3.0` (last state: commit `5f68598`) |
 | **v1.0** | 2026-09-28 | one pitch; one byte per window of 10 slots, START and STOP plain beeps; the speed in bytes/s set on both sides; no tune, no sync, no twist, no end markers | this version: the core, the programs on live audio, the KISS modem, the ESP32 KISS TNC |
+| HS | 2026-12-08 | a separate modem: FT8's Costas sync over 72–115 OFDM carriers, 14 modes from 8-FSK to 1024-QAM with LDPC, for SSB, NFM and WFM | built and measured in simulation (section 15); ordered access for many stations, a KISS TNC with AX.25 and TCP/IP; the on-air test is ready, not yet run on a radio |
 
 v1.0 is not compatible with v0.3 on the air. What it kept from v0.3: one pitch with Tukey-shaped beeps, the receiver's
 pitch search, its kept audio and the adaptive decision line, the integer encoder for AVR, the WAV codec, the channel
@@ -1172,3 +1173,21 @@ bin/unlimited_hs_tx --profile ssb --mode 8 --random 4000 --out tx.wav
 bin/unlimited_hs_channel tx.wav rx.wav --preset moderate --snr 24
 bin/unlimited_hs_rx --profile ssb rx.wav
 ```
+
+**On a real radio.** `unlimited_hs_radio` sends a known test pattern through the radio's sound card and PTT, every
+mode from the most robust to the fastest, and checks every byte that comes back; `hs/integration/on_air_test.sh`
+runs it for SSB, NFM and WFM in one go: receive levels (nothing sent), a 10-second tune for ALC and power, then the
+mode ladder, recorded and checked, with a report per channel. One radio is enough: it records its own transmit
+monitor, which tests the station's transmit chain (a second receiver on `--input` tests a real path). `--dry-run`
+rehearses all of it with no radio, through the channel simulator; on 2026-12-08 that gave 0 wrong bytes, with the
+fastest clean mode at 7,907 bit/s on SSB (HF fading, about 22 dB), 14,694 on NFM and 25,714 on WFM (27 dB). It has
+not been on the air yet. The procedure, the level settings and what the one-radio loopback can and cannot show are in
+[hs/README.md §12.1](hs/README.md#121-on-a-radio-the-on-air-test).
+
+```bash
+hs/integration/on_air_test.sh --call N0CALL --dry-run         # rehearsal, no radio
+bin/unlimited_hs_radio --list-devices                          # find the radio's sound card
+hs/integration/on_air_test.sh --call N0CALL -- -d "coreaudio:USB Audio CODEC" --ptt icom --ptt-device /dev/cu.usbserial-110
+```
+
+Each run writes `on_air_<date>_<time>/`: the audio sent and heard per channel, a report per channel and `summary.md`.
