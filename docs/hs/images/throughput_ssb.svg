@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 534" width="980" height="534" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<title>HF SSB: net bit/s of the best mode at each SNR</title>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="20" y="28" font-size="15" fill="#191919" text-anchor="start" font-weight="bold">HF SSB: net bit/s of the best mode at each SNR</text>
+<text x="20" y="48" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">10 frames of ~5 s per point; payload bits that arrived intact / whole airtime. Data: docs/hs/bench_ssb.csv</text>
+<line x1="80" y1="444" x2="780" y2="444" stroke="#e6e6e6" stroke-width="1"/>
+<text x="72" y="448" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">0</text>
+<line x1="80" y1="384" x2="780" y2="384" stroke="#e6e6e6" stroke-width="1"/>
+<text x="72" y="388" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">2,000</text>
+<line x1="80" y1="324" x2="780" y2="324" stroke="#e6e6e6" stroke-width="1"/>
+<text x="72" y="328" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">4,000</text>
+<line x1="80" y1="264" x2="780" y2="264" stroke="#e6e6e6" stroke-width="1"/>
+<text x="72" y="268" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">6,000</text>
+<line x1="80" y1="204" x2="780" y2="204" stroke="#e6e6e6" stroke-width="1"/>
+<text x="72" y="208" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">8,000</text>
+<line x1="80" y1="144" x2="780" y2="144" stroke="#e6e6e6" stroke-width="1"/>
+<text x="72" y="148" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">10,000</text>
+<line x1="80" y1="84" x2="780" y2="84" stroke="#e6e6e6" stroke-width="1"/>
+<text x="72" y="88" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">12,000</text>
+<line x1="80" y1="444" x2="80" y2="449" stroke="#666666" stroke-width="1"/>
+<text x="80" y="464" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">-8</text>
+<line x1="143.636" y1="444" x2="143.636" y2="449" stroke="#666666" stroke-width="1"/>
+<text x="143.636" y="464" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">-4</text>
+<line x1="207.273" y1="444" x2="207.273" y2="449" stroke="#666666" stroke-width="1"/>
+<text x="207.273" y="464" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">0</text>
+<line x1="270.909" y1="444" x2="270.909" y2="449" stroke="#666666" stroke-width="1"/>
+<text x="270.909" y="464" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">4</text>
+<line x1="334.545" y1="444" x2="334.545" y2="449" stroke="#666666" stroke-width="1"/>
+<text x="334.545" y="464" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">8</text>
+<line x1="398.182" y1="444" x2="398.182" y2="449" stroke="#666666" stroke-width="1"/>
+<text x="398.182" y="464" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">12</text>
+<line x1="461.818" y1="444" x2="461.818" y2="449" stroke="#666666" stroke-width="1"/>
+<text x="461.818" y="464" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">16</text>
+<line x1="525.455" y1="444" x2="525.455" y2="449" stroke="#666666" stroke-width="1"/>
+<text x="525.455" y="464" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">20</text>
+<line x1="589.091" y1="444" x2="589.091" y2="449" stroke="#666666" stroke-width="1"/>
+<text x="589.091" y="464" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">24</text>
+<line x1="652.727" y1="444" x2="652.727" y2="449" stroke="#666666" stroke-width="1"/>
+<text x="652.727" y="464" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">28</text>
+<line x1="716.364" y1="444" x2="716.364" y2="449" stroke="#666666" stroke-width="1"/>
+<text x="716.364" y="464" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">32</text>
+<line x1="780" y1="444" x2="780" y2="449" stroke="#666666" stroke-width="1"/>
+<text x="780" y="464" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">36</text>
+<line x1="80" y1="444" x2="780" y2="444" stroke="#666666" stroke-width="1"/>
+<text x="430" y="486" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal">SNR in 2,500 Hz (dB)</text>
+<text x="72" y="70" font-size="12" fill="#666666" text-anchor="end" font-weight="normal">net bit/s</text>
+<line x1="80" y1="232.5" x2="780" y2="232.5" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="86" y="226.5" font-size="11" fill="#666666" text-anchor="start" font-weight="normal">VARA HF 2300, top level 7,050 bit/s (nominal, WA8LMF table)</text>
+<path fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M80 444 L111.818 442.006 L143.636 439.914 L175.455 424.465 L207.273 424.465 L239.091 400.41 L270.909 379.4 L302.727 351.273 L334.545 351.273 L366.364 303.504 L398.182 303.504 L430 255.111 L461.818 255.111 L493.636 206.791 L525.455 176.672 L557.273 158.504 L589.091 106.596 L620.909 106.596 L652.727 106.596 L684.545 106.596 L716.364 106.596 L748.182 106.596 L780 106.596"/>
+<circle cx="80" cy="444" r="2.5" fill="#257de0" fill-opacity="1"/>
+<circle cx="111.818" cy="442.006" r="2.5" fill="#257de0" fill-opacity="1"/>
+<circle cx="143.636" cy="439.914" r="2.5" fill="#257de0" fill-opacity="1"/>
+<circle cx="175.455" cy="424.465" r="2.5" fill="#257de0" fill-opacity="1"/>
+<circle cx="207.273" cy="424.465" r="2.5" fill="#257de0" fill-opacity="1"/>
+<circle cx="239.091" cy="400.41" r="2.5" fill="#257de0" fill-opacity="1"/>
+<circle cx="270.909" cy="379.4" r="2.5" fill="#257de0" fill-opacity="1"/>
+<circle cx="302.727" cy="351.273" r="2.5" fill="#257de0" fill-opacity="1"/>
+<circle cx="334.545" cy="351.273" r="2.5" fill="#257de0" fill-opacity="1"/>
+<circle cx="366.364" cy="303.504" r="2.5" fill="#257de0" fill-opacity="1"/>
+<circle cx="398.182" cy="303.504" r="2.5" fill="#257de0" fill-opacity="1"/>
+<circle cx="430" cy="255.111" r="2.5" fill="#257de0" fill-opacity="1"/>
+<circle cx="461.818" cy="255.111" r="2.5" fill="#257de0" fill-opacity="1"/>
+<circle cx="493.636" cy="206.791" r="2.5" fill="#257de0" fill-opacity="1"/>
+<circle cx="525.455" cy="176.672" r="2.5" fill="#257de0" fill-opacity="1"/>
+<circle cx="557.273" cy="158.504" r="2.5" fill="#257de0" fill-opacity="1"/>
+<circle cx="589.091" cy="106.596" r="2.5" fill="#257de0" fill-opacity="1"/>
+<circle cx="620.909" cy="106.596" r="2.5" fill="#257de0" fill-opacity="1"/>
+<circle cx="652.727" cy="106.596" r="2.5" fill="#257de0" fill-opacity="1"/>
+<circle cx="684.545" cy="106.596" r="2.5" fill="#257de0" fill-opacity="1"/>
+<circle cx="716.364" cy="106.596" r="2.5" fill="#257de0" fill-opacity="1"/>
+<circle cx="748.182" cy="106.596" r="2.5" fill="#257de0" fill-opacity="1"/>
+<circle cx="780" cy="106.596" r="2.5" fill="#257de0" fill-opacity="1"/>
+<line x1="800" y1="94" x2="824" y2="94" stroke="#257de0" stroke-width="2"/>
+<text x="832" y="98" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">AWGN + SSB filter</text>
+<path fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M80 443.751 L111.818 438.791 L143.636 441.73 L175.455 434.884 L207.273 428.372 L239.091 422.205 L270.909 404.769 L302.727 393 L334.545 388.363 L366.364 369.818 L398.182 363.636 L430 331.603 L461.818 317.554 L493.636 265.905 L525.455 254.233 L557.273 222.605 L589.091 241.557 L620.909 200.03 L652.727 166.29 L684.545 158.504 L716.364 106.596 L748.182 140.337 L780 140.337"/>
+<circle cx="80" cy="443.751" r="2.5" fill="#f47230" fill-opacity="1"/>
+<circle cx="111.818" cy="438.791" r="2.5" fill="#f47230" fill-opacity="1"/>
+<circle cx="143.636" cy="441.73" r="2.5" fill="#f47230" fill-opacity="1"/>
+<circle cx="175.455" cy="434.884" r="2.5" fill="#f47230" fill-opacity="1"/>
+<circle cx="207.273" cy="428.372" r="2.5" fill="#f47230" fill-opacity="1"/>
+<circle cx="239.091" cy="422.205" r="2.5" fill="#f47230" fill-opacity="1"/>
+<circle cx="270.909" cy="404.769" r="2.5" fill="#f47230" fill-opacity="1"/>
+<circle cx="302.727" cy="393" r="2.5" fill="#f47230" fill-opacity="1"/>
+<circle cx="334.545" cy="388.363" r="2.5" fill="#f47230" fill-opacity="1"/>
+<circle cx="366.364" cy="369.818" r="2.5" fill="#f47230" fill-opacity="1"/>
+<circle cx="398.182" cy="363.636" r="2.5" fill="#f47230" fill-opacity="1"/>
+<circle cx="430" cy="331.603" r="2.5" fill="#f47230" fill-opacity="1"/>
+<circle cx="461.818" cy="317.554" r="2.5" fill="#f47230" fill-opacity="1"/>
+<circle cx="493.636" cy="265.905" r="2.5" fill="#f47230" fill-opacity="1"/>
+<circle cx="525.455" cy="254.233" r="2.5" fill="#f47230" fill-opacity="1"/>
+<circle cx="557.273" cy="222.605" r="2.5" fill="#f47230" fill-opacity="1"/>
+<circle cx="589.091" cy="241.557" r="2.5" fill="#f47230" fill-opacity="1"/>
+<circle cx="620.909" cy="200.03" r="2.5" fill="#f47230" fill-opacity="1"/>
+<circle cx="652.727" cy="166.29" r="2.5" fill="#f47230" fill-opacity="1"/>
+<circle cx="684.545" cy="158.504" r="2.5" fill="#f47230" fill-opacity="1"/>
+<circle cx="716.364" cy="106.596" r="2.5" fill="#f47230" fill-opacity="1"/>
+<circle cx="748.182" cy="140.337" r="2.5" fill="#f47230" fill-opacity="1"/>
+<circle cx="780" cy="140.337" r="2.5" fill="#f47230" fill-opacity="1"/>
+<line x1="800" y1="118" x2="824" y2="118" stroke="#f47230" stroke-width="2"/>
+<text x="832" y="122" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">CCIR good</text>
+<path fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M80 443.751 L111.818 442.504 L143.636 441.395 L175.455 436.837 L207.273 426.419 L239.091 426.419 L270.909 404.769 L302.727 400.41 L334.545 389.6 L366.364 360.545 L398.182 351.273 L430 325.984 L461.818 337.223 L493.636 287.492 L525.455 255.111 L557.273 274 L589.091 233.147 L620.909 206.791 L652.727 206.791 L684.545 163.695 L716.364 161.099 L748.182 187.053 L780 161.099"/>
+<circle cx="80" cy="443.751" r="2.5" fill="#00b894" fill-opacity="1"/>
+<circle cx="111.818" cy="442.504" r="2.5" fill="#00b894" fill-opacity="1"/>
+<circle cx="143.636" cy="441.395" r="2.5" fill="#00b894" fill-opacity="1"/>
+<circle cx="175.455" cy="436.837" r="2.5" fill="#00b894" fill-opacity="1"/>
+<circle cx="207.273" cy="426.419" r="2.5" fill="#00b894" fill-opacity="1"/>
+<circle cx="239.091" cy="426.419" r="2.5" fill="#00b894" fill-opacity="1"/>
+<circle cx="270.909" cy="404.769" r="2.5" fill="#00b894" fill-opacity="1"/>
+<circle cx="302.727" cy="400.41" r="2.5" fill="#00b894" fill-opacity="1"/>
+<circle cx="334.545" cy="389.6" r="2.5" fill="#00b894" fill-opacity="1"/>
+<circle cx="366.364" cy="360.545" r="2.5" fill="#00b894" fill-opacity="1"/>
+<circle cx="398.182" cy="351.273" r="2.5" fill="#00b894" fill-opacity="1"/>
+<circle cx="430" cy="325.984" r="2.5" fill="#00b894" fill-opacity="1"/>
+<circle cx="461.818" cy="337.223" r="2.5" fill="#00b894" fill-opacity="1"/>
+<circle cx="493.636" cy="287.492" r="2.5" fill="#00b894" fill-opacity="1"/>
+<circle cx="525.455" cy="255.111" r="2.5" fill="#00b894" fill-opacity="1"/>
+<circle cx="557.273" cy="274" r="2.5" fill="#00b894" fill-opacity="1"/>
+<circle cx="589.091" cy="233.147" r="2.5" fill="#00b894" fill-opacity="1"/>
+<circle cx="620.909" cy="206.791" r="2.5" fill="#00b894" fill-opacity="1"/>
+<circle cx="652.727" cy="206.791" r="2.5" fill="#00b894" fill-opacity="1"/>
+<circle cx="684.545" cy="163.695" r="2.5" fill="#00b894" fill-opacity="1"/>
+<circle cx="716.364" cy="161.099" r="2.5" fill="#00b894" fill-opacity="1"/>
+<circle cx="748.182" cy="187.053" r="2.5" fill="#00b894" fill-opacity="1"/>
+<circle cx="780" cy="161.099" r="2.5" fill="#00b894" fill-opacity="1"/>
+<line x1="800" y1="142" x2="824" y2="142" stroke="#00b894" stroke-width="2"/>
+<text x="832" y="146" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">CCIR moderate</text>
+<path fill="none" stroke="#f2a600" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M80 444 L111.818 442.754 L143.636 441.276 L175.455 436.186 L207.273 427.07 L239.091 425.116 L270.909 417.846 L302.727 404.769 L334.545 400.41 L366.364 360.545 L398.182 351.273 L430 351.273 L461.818 348.463 L493.636 303.504 L525.455 265.905 L557.273 274 L589.091 268.603 L620.909 246.326 L652.727 212.062 L684.545 257.809 L716.364 238.419 L748.182 215.603 L780 255.111"/>
+<circle cx="80" cy="444" r="2.5" fill="#f2a600" fill-opacity="1"/>
+<circle cx="111.818" cy="442.754" r="2.5" fill="#f2a600" fill-opacity="1"/>
+<circle cx="143.636" cy="441.276" r="2.5" fill="#f2a600" fill-opacity="1"/>
+<circle cx="175.455" cy="436.186" r="2.5" fill="#f2a600" fill-opacity="1"/>
+<circle cx="207.273" cy="427.07" r="2.5" fill="#f2a600" fill-opacity="1"/>
+<circle cx="239.091" cy="425.116" r="2.5" fill="#f2a600" fill-opacity="1"/>
+<circle cx="270.909" cy="417.846" r="2.5" fill="#f2a600" fill-opacity="1"/>
+<circle cx="302.727" cy="404.769" r="2.5" fill="#f2a600" fill-opacity="1"/>
+<circle cx="334.545" cy="400.41" r="2.5" fill="#f2a600" fill-opacity="1"/>
+<circle cx="366.364" cy="360.545" r="2.5" fill="#f2a600" fill-opacity="1"/>
+<circle cx="398.182" cy="351.273" r="2.5" fill="#f2a600" fill-opacity="1"/>
+<circle cx="430" cy="351.273" r="2.5" fill="#f2a600" fill-opacity="1"/>
+<circle cx="461.818" cy="348.463" r="2.5" fill="#f2a600" fill-opacity="1"/>
+<circle cx="493.636" cy="303.504" r="2.5" fill="#f2a600" fill-opacity="1"/>
+<circle cx="525.455" cy="265.905" r="2.5" fill="#f2a600" fill-opacity="1"/>
+<circle cx="557.273" cy="274" r="2.5" fill="#f2a600" fill-opacity="1"/>
+<circle cx="589.091" cy="268.603" r="2.5" fill="#f2a600" fill-opacity="1"/>
+<circle cx="620.909" cy="246.326" r="2.5" fill="#f2a600" fill-opacity="1"/>
+<circle cx="652.727" cy="212.062" r="2.5" fill="#f2a600" fill-opacity="1"/>
+<circle cx="684.545" cy="257.809" r="2.5" fill="#f2a600" fill-opacity="1"/>
+<circle cx="716.364" cy="238.419" r="2.5" fill="#f2a600" fill-opacity="1"/>
+<circle cx="748.182" cy="215.603" r="2.5" fill="#f2a600" fill-opacity="1"/>
+<circle cx="780" cy="255.111" r="2.5" fill="#f2a600" fill-opacity="1"/>
+<line x1="800" y1="166" x2="824" y2="166" stroke="#f2a600" stroke-width="2"/>
+<text x="832" y="170" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">CCIR poor</text>
+<path fill="none" stroke="#ee7fac" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M80 444 L111.818 443.751 L143.636 441.276 L175.455 440.822 L207.273 438.605 L239.091 432.279 L270.909 424.465 L302.727 425.116 L334.545 424.465 L366.364 409.128 L398.182 404.769 L430 404.769 L461.818 404.769 L493.636 400.41 L525.455 400.41 L557.273 409.128 L589.091 404.769 L620.909 400.41 L652.727 400.41 L684.545 400.41 L716.364 400.41 L748.182 404.769 L780 400.41"/>
+<circle cx="80" cy="444" r="2.5" fill="#ee7fac" fill-opacity="1"/>
+<circle cx="111.818" cy="443.751" r="2.5" fill="#ee7fac" fill-opacity="1"/>
+<circle cx="143.636" cy="441.276" r="2.5" fill="#ee7fac" fill-opacity="1"/>
+<circle cx="175.455" cy="440.822" r="2.5" fill="#ee7fac" fill-opacity="1"/>
+<circle cx="207.273" cy="438.605" r="2.5" fill="#ee7fac" fill-opacity="1"/>
+<circle cx="239.091" cy="432.279" r="2.5" fill="#ee7fac" fill-opacity="1"/>
+<circle cx="270.909" cy="424.465" r="2.5" fill="#ee7fac" fill-opacity="1"/>
+<circle cx="302.727" cy="425.116" r="2.5" fill="#ee7fac" fill-opacity="1"/>
+<circle cx="334.545" cy="424.465" r="2.5" fill="#ee7fac" fill-opacity="1"/>
+<circle cx="366.364" cy="409.128" r="2.5" fill="#ee7fac" fill-opacity="1"/>
+<circle cx="398.182" cy="404.769" r="2.5" fill="#ee7fac" fill-opacity="1"/>
+<circle cx="430" cy="404.769" r="2.5" fill="#ee7fac" fill-opacity="1"/>
+<circle cx="461.818" cy="404.769" r="2.5" fill="#ee7fac" fill-opacity="1"/>
+<circle cx="493.636" cy="400.41" r="2.5" fill="#ee7fac" fill-opacity="1"/>
+<circle cx="525.455" cy="400.41" r="2.5" fill="#ee7fac" fill-opacity="1"/>
+<circle cx="557.273" cy="409.128" r="2.5" fill="#ee7fac" fill-opacity="1"/>
+<circle cx="589.091" cy="404.769" r="2.5" fill="#ee7fac" fill-opacity="1"/>
+<circle cx="620.909" cy="400.41" r="2.5" fill="#ee7fac" fill-opacity="1"/>
+<circle cx="652.727" cy="400.41" r="2.5" fill="#ee7fac" fill-opacity="1"/>
+<circle cx="684.545" cy="400.41" r="2.5" fill="#ee7fac" fill-opacity="1"/>
+<circle cx="716.364" cy="400.41" r="2.5" fill="#ee7fac" fill-opacity="1"/>
+<circle cx="748.182" cy="404.769" r="2.5" fill="#ee7fac" fill-opacity="1"/>
+<circle cx="780" cy="400.41" r="2.5" fill="#ee7fac" fill-opacity="1"/>
+<line x1="800" y1="190" x2="824" y2="190" stroke="#ee7fac" stroke-width="2"/>
+<text x="832" y="194" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">CCIR flutter</text>
+</svg>

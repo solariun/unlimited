@@ -75,12 +75,13 @@ FQBN_UNO   = arduino:avr:uno
 FQBN_ESP32 = esp32:esp32:esp32
 ARDUINO_BUILD = $(BUILDDIR)/arduino
 
-.PHONY: all lib demo modem test test_long check_embedded arduino_check demo_run tables docs clean help
+.PHONY: hs_docs hs_ax25net hs hs_test hs_bench all lib demo modem test test_long check_embedded arduino_check demo_run tables docs clean help
 
 all: lib demo modem
 
 help:
 	@echo "make [all|lib|demo|modem|test|test_long|check_embedded|arduino_check|demo_run|tables|docs|clean]"
+	@echo "make [hs|hs_test|hs_bench|hs_docs]   the high-speed multi-tone modem (hs/)"
 
 lib: $(LIB)
 
@@ -288,6 +289,52 @@ $(DOC_FIGURES): $(BUILDDIR)/tools/doc_figures.o $(SUPPORT_OBJ) $(PC_OBJ) $(LIB_D
 $(DOC_EXAMPLES): $(BUILDDIR)/tools/doc_examples.o $(LIB_DEP)
 	@mkdir -p $(dir $@)
 	$(CXX) $(CXXFLAGS) $^ -o $@
+
+# ── Unlimited HS: the high-speed multi-tone modem (hs/, spec §15) ──────────────
+# Its own library sources, its programs and a test binary; it shares pc/ (WAV; the KISS TNC also audio, PTT, PTY).
+HS_SRC      = $(wildcard hs/src/*.cpp)
+HS_OBJ      = $(HS_SRC:%.cpp=$(BUILDDIR)/%.o)
+HS_WAV_OBJ  = $(BUILDDIR)/pc/wav.o $(BUILDDIR)/src/unlimited/wav_codec.o
+HS_BINS     = $(addprefix $(BINDIR)/unlimited_hs_,tx rx channel bench air airhub figures) $(BINDIR)/unlimited_hs_modem
+HS_TEST_BIN = $(BINDIR)/unlimited_hs_tests
+HS_LIBS     = $(if $(filter Darwin,$(UNAME_S)),,-lpthread)
+
+hs: $(HS_BINS) $(HS_TEST_BIN)
+
+hs_test: $(HS_TEST_BIN)
+	./$(HS_TEST_BIN) $(FILTER)
+
+# The benchmark tables of the README (long: run in the background; BENCH_ARGS e.g. "--quick").
+hs_bench: $(BINDIR)/unlimited_hs_bench
+	./$(BINDIR)/unlimited_hs_bench $(BENCH_ARGS)
+
+# The figures of hs/README.md (docs/hs/images/*.svg), from the modem and docs/hs/bench_*.csv.
+hs_docs: $(BINDIR)/unlimited_hs_figures
+	@mkdir -p docs/hs/images
+	./$(BINDIR)/unlimited_hs_figures docs/hs/images docs/hs
+
+$(HS_TEST_BIN): $(BUILDDIR)/hs/tests/hs_tests.o $(HS_OBJ) $(HS_WAV_OBJ)
+	@mkdir -p $(dir $@)
+	$(CXX) $(CXXFLAGS) $^ -o $@ $(HS_LIBS)
+
+# The KISS TNC uses the PC layer: sound cards, PTT, the KISS pseudo-terminal.
+$(BINDIR)/unlimited_hs_modem: $(BUILDDIR)/hs/tools/hs_modem.o $(HS_OBJ) $(PC_OBJ) $(LIB_DEP)
+	@mkdir -p $(dir $@)
+	$(CXX) $(CXXFLAGS) $^ -o $@ $(PC_LIBS)
+
+$(BINDIR)/unlimited_hs_%: $(BUILDDIR)/hs/tools/hs_%.o $(HS_OBJ) $(HS_WAV_OBJ)
+	@mkdir -p $(dir $@)
+	$(CXX) $(CXXFLAGS) $^ -o $@ $(HS_LIBS)
+
+# IPv4 over AX.25 over HS with AX25Net's IP router (hs/integration/ax25net_ip.cpp): needs an AX25Net checkout,
+# built (make there), at AX25NET. hs/integration/ax25net_link.py runs it with the modems.
+AX25NET ?= ../AX25Net
+hs_ax25net: $(BINDIR)/unlimited_hs_ax25net_ip
+
+$(BINDIR)/unlimited_hs_ax25net_ip: hs/integration/ax25net_ip.cpp $(AX25NET)/build/lib/libax25net.a
+	@mkdir -p $(dir $@)
+	$(CXX) -std=c++11 -O2 -Wall -Wextra -pthread -I$(AX25NET)/src -I$(AX25NET)/external/AX25Toolkit/lib $< \
+	  $(AX25NET)/build/lib/libax25net.a -o $@ $(if $(filter Darwin,$(UNAME_S)),,-lutil)
 
 clean:
 	rm -rf $(BUILDDIR) $(BINDIR)
