@@ -40,7 +40,7 @@ the STOP, always a beep. Like a serial port's "8N1" frame: a start bit, 8 data b
 12. [History](#12-history)
 13. [Glossary](#13-glossary)
 14. [License and author](#14-license-and-author)
-15. [Unlimited HS: the fast multi-tone modem](#15-unlimited-hs-the-fast-multi-tone-modem)
+15. [MTX, the fast multi-tone modem (moved)](#15-mtx-the-fast-multi-tone-modem-moved)
 
 Every section starts **in plain words** and then gives the details. Every term is explained where it first appears
 and again in the [Glossary](#13-glossary). New here? Sections 1 to 5 are enough to use Unlimited. The operator's guide
@@ -1046,7 +1046,6 @@ unlimited/
   tests/embedded/, tests/avr/           the heap traps, the modem's send side alone, the AVR interrupt cycle gate
   tools/                                doc_figures.cpp, doc_examples.cpp (make docs), gen_tables.cpp (make tables),
                                         modem_smoke_teams.sh (the modem on real audio)
-  hs/                                   Unlimited HS, the fast multi-tone modem (section 15, hs/README.md)
   docs/modem.md                         the KISS modem for operators
   docs/testing.md                       every test and check, and how to read them
   docs/protocol_examples.md             the bit-exact examples, generated from the library
@@ -1074,7 +1073,7 @@ back to the plainest form of the idea, a serial port's frame, and makes it a mod
 | v0.2 | 2026-09-26 | several bits per beep, chosen by which of many pitches it is on (MFSK) | built and dropped the same day: harder to understand and verify, and sensitive to the frequency shifts of HF paths; kept on the branch and tag `v0.2-mfsk` |
 | v0.3 | 2026-09-26/27 | one pitch; a tune tone and a sync train; START/STOP markers with a 180° twist; packages of N bits; a receiver that learned the speed and N | released as library 0.3.0, API frozen; its code, specification and measurements are at the tag `v0.3.0` (last state: commit `5f68598`) |
 | **v1.0** | 2026-09-28 | one pitch; one byte per window of 10 slots, START and STOP plain beeps; the speed in bytes/s set on both sides; no tune, no sync, no twist, no end markers | this version: the core, the programs on live audio, the KISS modem, the ESP32 KISS TNC |
-| HS | 2026-12-08 | a separate modem: FT8's Costas sync over 72–115 OFDM carriers, 14 modes from 8-FSK to 1024-QAM with LDPC, for SSB, NFM and WFM | built and measured in simulation (section 15); ordered access for many stations, a KISS TNC with AX.25 and TCP/IP; the on-air test is ready, not yet run on a radio |
+| HS → MTX | 2026-12-08/09 | a separate modem: FT8's Costas sync over 72–115 OFDM carriers, 14 modes from 8-FSK to 1024-QAM with LDPC, for SSB, NFM and WFM | built here as "Unlimited HS" on 2026-12-08 (last state: commit `e463f07`), moved on 2026-12-09 to its own repository, [MTX](https://github.com/solariun/MTX) (section 15) |
 
 v1.0 is not compatible with v0.3 on the air. What it kept from v0.3: one pitch with Tukey-shaped beeps, the receiver's
 pitch search, its kept audio and the adaptive decision line, the integer encoder for AVR, the WAV codec, the channel
@@ -1152,42 +1151,12 @@ and embedded C++ developer.
 
 ---
 
-## 15. Unlimited HS: the fast multi-tone modem
+## 15. MTX, the fast multi-tone modem (moved)
 
-**In plain words.** `hs/` holds a second modem, separate from the byte-window modem above and not compatible with
-it on the air. It is built for speed. It keeps FT8's Costas-array sync but sends on every tone of the channel at once:
-an OFDM grid of 72 carriers on HF SSB, 86 through an FM radio's microphone and speaker, and 115 on an FM radio's 9600
-data port. Each frame picks one of 14 modes, from FT8-like 8-tone FSK groups at about 90 bit/s up to 1024-QAM at
-tens of kbit/s, all protected by an LDPC code. Measured in simulation it tops out at 11,247 bit/s on HF SSB, 18,250
-through an FM radio's microphone and 38,156 on its 9600 data port, above VARA's published top rates (7,050, 12,750 and
-25,210). Several stations share one channel by ordered turns (each frame's header names its sender, so every station
-counts the same slots), and `unlimited_hs_modem` is a KISS TNC: AX.25 sessions and TCP/IP run over it with AX25Net.
-It is proven in simulation only: WAV → a channel simulator with HF fading, noise, QRN, mistuning, drift, sound-card
-clock error and the FM path → WAV, and a real-time simulated channel for many stations. The design, the measured
-tables, the figures and a side-by-side comparison with VARA are in [hs/README.md](hs/README.md); the rules are in
-[`spec.md` §15](spec.md#15-unlimited-hs-the-multi-tone-modem).
-
-```bash
-make hs hs_test hs_docs
-bin/unlimited_hs_tx --profile ssb --mode 8 --random 4000 --out tx.wav
-bin/unlimited_hs_channel tx.wav rx.wav --preset moderate --snr 24
-bin/unlimited_hs_rx --profile ssb rx.wav
-```
-
-**On a real radio.** `unlimited_hs_radio` sends a known test pattern through the radio's sound card and PTT, every
-mode from the most robust to the fastest, and checks every byte that comes back; `hs/integration/on_air_test.sh`
-runs it for SSB, NFM and WFM in one go: receive levels (nothing sent), a 10-second tune for ALC and power, then the
-mode ladder, recorded and checked, with a report per channel. One radio is enough: it records its own transmit
-monitor, which tests the station's transmit chain (a second receiver on `--input` tests a real path). `--dry-run`
-rehearses all of it with no radio, through the channel simulator; on 2026-12-08 that gave 0 wrong bytes, with the
-fastest clean mode at 7,907 bit/s on SSB (HF fading, about 22 dB), 14,694 on NFM and 25,714 on WFM (27 dB). It has
-not been on the air yet. The procedure, the level settings and what the one-radio loopback can and cannot show are in
-[hs/README.md §12.1](hs/README.md#121-on-a-radio-the-on-air-test).
-
-```bash
-hs/integration/on_air_test.sh --call N0CALL --dry-run         # rehearsal, no radio
-bin/unlimited_hs_radio --list-devices                          # find the radio's sound card
-hs/integration/on_air_test.sh --call N0CALL -- -d "coreaudio:USB Audio CODEC" --ptt icom --ptt-device /dev/cu.usbserial-110
-```
-
-Each run writes `on_air_<date>_<time>/`: the audio sent and heard per channel, a report per channel and `summary.md`.
+**In plain words.** From 2026-12-08 this repository also held a second, separate modem in `hs/`, "Unlimited HS": FT8's
+Costas sync stretched over every tone of the channel at once (72 to 115 OFDM carriers, 14 modes from 8-FSK to
+1024-QAM, LDPC), for HF SSB, narrow FM and wide FM, faster than VARA in simulation (11,247 bit/s on SSB, 18,250 on NFM,
+38,156 on WFM). On 2026-12-09 it moved to a repository of its own and a name of its own:
+**[MTX](https://github.com/solariun/MTX)**, with its tests, tools, measurements, documentation, the KISS TNC, the
+AX.25 and TCP/IP integration and the on-air test. It never shared anything on the air with the byte-window modem of
+this repository; MTX keeps a copy of the PC layer (`pc/`) it used. The last state of `hs/` here is commit `e463f07`.

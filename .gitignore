@@ -3,4 +3,3 @@ bin/
 *.wav
 !examples/**/*.wav
 .DS_Store
-on_air_*/
